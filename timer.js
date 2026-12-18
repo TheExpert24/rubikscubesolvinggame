@@ -30,6 +30,8 @@ function stopTimer() {
 }
 
 window.addEventListener('keydown', (event) => {
+    if (event.target.matches('input, textarea')) return;
+
     if (event.code !== 'Space') return;
     event.preventDefault();
 
@@ -51,6 +53,8 @@ window.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('keyup', (event) => {
+    if (event.target.matches('input, textarea')) return;
+
     if (event.code !== 'Space') return;
     event.preventDefault();
 
@@ -60,7 +64,7 @@ window.addEventListener('keyup', (event) => {
     if (isReadyToStart && !isRunning) {
         startTimer();
     }
-    
+
     spacePressedTime = 0;
     isReadyToStart = false;
 });

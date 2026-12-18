@@ -4,6 +4,9 @@ const notationInput = document.querySelectorAll('.moves');
 const validMoves = ['U', 'D', 'R', 'L', 'F', 'B'];
 const modifiers = ['', "'", '2'];
 let cubies = [];
+window.animateMove = animateMove;
+window.updateCubeRotation = updateCubeRotation;
+window.isAnimating = false;
 
 function createCube() {
     cubeElement.innerHTML = '';
